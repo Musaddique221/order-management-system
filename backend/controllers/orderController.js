@@ -2,7 +2,9 @@ import Order from "../models/Order.js";
 import { asyncHandler } from "../middlewares/asyncHandler.js";
 
 export const createOrder = asyncHandler(async (req, res) => {
+   console.log("Received order data:", req.body);
   const order = await Order.create(req.body);
+    console.log("Order created:", order);
   res.status(201).json({ success: true, data: order });
 });
 
@@ -32,6 +34,18 @@ export const getOrders = asyncHandler(async (req, res) => {
       totalPages: Math.ceil(total / limitNum),
     },
   });
+});
+
+export const getOrderById = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+
+  const order = await Order.findById(id);
+
+  if (!order) {
+    return res.status(404).json({ success: false, message: "Order not found" });
+  }
+
+  res.status(200).json({ success: true, data: order });
 });
 
 export const updateOrderStatus = asyncHandler(async (req, res) => {
