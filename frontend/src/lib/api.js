@@ -1,4 +1,5 @@
-const API_BASE_URL = "http://localhost:5000";
+const API_BASE_URL = "https://order-management-system-c2dc.onrender.com";
+// const API_BASE_URL = "http://localhost:5000";
 
 export async function createOrder(orderData) {
   const res = await fetch(`${API_BASE_URL}/orders`, {
