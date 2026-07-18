@@ -7,7 +7,9 @@ import {Server} from "socket.io"
 
 // 
 import orderRoutes from "./routes/orderRoutes.js";
+import archiveRoutes from "./routes/archiveRoutes.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
 
 
 dotenv.config();
@@ -24,6 +26,8 @@ app.get("/", (req, res) => {
   res.send("API is running...");
 });
 app.use("/orders", orderRoutes);
+app.use("/", archiveRoutes)
+app.use("/analytics", analyticsRoutes);
 
 
 
