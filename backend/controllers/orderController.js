@@ -1,10 +1,12 @@
 import Order from "../models/Order.js";
 import { asyncHandler } from "../middlewares/asyncHandler.js";
+import {io} from "../server.js"
 
 export const createOrder = asyncHandler(async (req, res) => {
-   console.log("Received order data:", req.body);
+  //  console.log("Received order data:", req.body);
   const order = await Order.create(req.body);
-    console.log("Order created:", order);
+    // console.log("Order created:", order);
+    io.to(order.store_id).emit("new_order", order); 
   res.status(201).json({ success: true, data: order });
 });
 
@@ -57,6 +59,7 @@ export const updateOrderStatus = asyncHandler(async (req, res) => {
   if (!order) {
     return res.status(404).json({ success: false, message: "Order not found" });
   }
-
+  
+    io.to(order.store_id).emit("order_status_updated", order);
   res.status(200).json({ success: true, data: order });
 });

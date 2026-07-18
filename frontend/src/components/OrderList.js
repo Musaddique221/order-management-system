@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useState,useEffect  } from "react";
+import { useQuery,useQueryClient  } from "@tanstack/react-query";
 import { getOrders } from "@/lib/api";
+import { socket } from "@/lib/socket";
 import Link from "next/link";
 
 export default function OrderList() {
   const [storeId, setStoreId] = useState("");
+  const [inputValue, setInputValue] = useState("");
   const [page, setPage] = useState(1);
   const limit = 5;
+  const queryClient = useQueryClient();
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["orders", storeId, page], 
@@ -16,18 +19,50 @@ export default function OrderList() {
     enabled: !!storeId, 
   });
 
+  useEffect(() => {
+    if (!storeId) return;
+
+    socket.connect();
+    socket.emit("join_store", storeId);
+
+    const handleNewOrder = () => {
+      queryClient.invalidateQueries({ queryKey: ["orders", storeId] });
+    };
+
+    const handleStatusUpdate = () => {
+      queryClient.invalidateQueries({ queryKey: ["orders", storeId] });
+    };
+
+    socket.on("new_order", handleNewOrder);
+    socket.on("order_status_updated", handleStatusUpdate);
+
+    return () => {
+      socket.off("new_order", handleNewOrder);
+      socket.off("order_status_updated", handleStatusUpdate);
+      socket.disconnect();
+    };
+  }, [storeId, queryClient]);
+
+  const handleSearch = () => {
+  setStoreId(inputValue);
+  setPage(1);
+};
+
   return (
     <div className="max-w-2xl">
-      <input
-        type="text"
-        placeholder="Enter Store ID to filter"
-        value={storeId}
-        onChange={(e) => {
-          setStoreId(e.target.value);
-          setPage(1); 
-        }}
-        className="border p-2 rounded w-full mb-4"
-      />
+     <div className="flex gap-2 mb-4">
+  <input
+    type="text"
+    placeholder="Enter Store ID"
+    value={inputValue}
+    onChange={(e) => setInputValue(e.target.value)}
+    onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+    className="border p-2 rounded flex-1"
+  />
+  <button onClick={handleSearch} className="bg-blue-600 text-white px-4 rounded">
+    Search
+  </button>
+</div>
 
       {!storeId && <p className="text-gray-500">Enter Store ID to see orders</p>}
 
