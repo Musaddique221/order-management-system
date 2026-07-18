@@ -19,7 +19,10 @@ connectDB();
 
 const app = express();
 
-app.use(cors());         
+// app.use(cors());
+app.use(cors({
+  origin: ["http://localhost:3000", "https://order-management-system-henna-three.vercel.app"],
+}));    
 app.use(express.json());  
 
 app.get("/", (req, res) => {
@@ -37,7 +40,7 @@ app.use(errorHandler);
 const server = http.createServer(app)
 const io = new Server(server,{
   cors:{
-    origin:"http://localhost:3000",
+       origin: ["http://localhost:3000", "https://order-management-system-henna-three.vercel.app"],
     methods:["GET","POST","PATCH"]
   }
 })
