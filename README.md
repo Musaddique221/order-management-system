@@ -4,6 +4,15 @@ A full-stack order management system supporting multiple stores, built with **No
 
 ---
 
+## 🌐 Live Deployment
+
+- **Frontend (Vercel):** https://order-management-system-henna-three.vercel.app/
+- **Backend API (Render):** https://order-management-system-c2dc.onrender.com
+
+> Note: The backend is on Render's free tier, so the first request after inactivity may take 30–50 seconds (cold start).
+
+---
+
 ## 📁 Project Structure
 
 ```
@@ -166,6 +175,8 @@ Valid status values: `PLACED`, `PREPARING`, `COMPLETED`
 |---|---|---|
 | `POST` | `/archive-old-orders` | Moves orders older than 30 days from `orders` to `orderarchives` collection |
 
+Live: `POST https://order-management-system-c2dc.onrender.com/archive-old-orders`
+
 Response:
 ```json
 {
@@ -179,11 +190,11 @@ Response:
 
 ### Analytics
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/analytics/orders-per-day` | Count of orders grouped by date |
-| `GET` | `/analytics/revenue-per-store` | Total revenue and order count grouped by store |
-| `GET` | `/analytics/top-selling-items` | Top 5 items by quantity sold |
+| Method | Endpoint | Description | Live URL |
+|---|---|---|---|
+| `GET` | `/analytics/orders-per-day` | Count of orders grouped by date | [Test](https://order-management-system-c2dc.onrender.com/analytics/orders-per-day) |
+| `GET` | `/analytics/revenue-per-store` | Total revenue and order count grouped by store | [Test](https://order-management-system-c2dc.onrender.com/analytics/revenue-per-store) |
+| `GET` | `/analytics/top-selling-items` | Top 5 items by quantity sold | [Test](https://order-management-system-c2dc.onrender.com/analytics/top-selling-items) |
 
 ---
 
